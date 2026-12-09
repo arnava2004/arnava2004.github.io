@@ -19,8 +19,9 @@
 
 				<!-- Intro -->
 					<div id="intro">
-						<h1>My CS Portfolio</h1>
-						<p>A fully responsive HTML5 + CSS3 site</p>
+						<h1>Arnav Arora</h1>
+						<p>I build and measure LLM agents: harnesses, evals, and the infrastructure under them<br />
+						Georgia Tech CS graduate · most recently at Google, working on Gemini</p>
 						<ul class="actions">
 							<li><a href="#header" class="button icon solid solo fa-arrow-down scrolly">Continue</a></li>
 						</ul>
@@ -49,17 +50,50 @@
 						<!-- Featured Post -->
 							<article class="post featured">
 								<header class="major">
-									<h2>Projects<br />
-									Gallery</h2>
-									<p>All of my projects' source code can be found<br />
-										in my GitHub, which I have linked above<br />
-									but you can also access it by clicking <a href="https://github.com/arnava2004" target="_blank" rel="noopener noreferrer"><span class="label">THIS</span></a></p>
+									<h2>Recent<br />
+									Work</h2>
+									<p>Lately I've been working on agent research and infrastructure:<br />
+										finding where long-horizon agents go wrong, making parallel agents cheaper,<br />
+										and running a private LLM on my own hardware. Code is on <a href="https://github.com/arnava2004" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
 								</header>
 								<a href="#" class="image main"><img src="fotis-fotopoulos-6sAl6aQ4OWI-unsplash.jpg" alt="" /></a>
 							</article>
 
 						<!-- Posts -->
 							<section class="posts">
+								<article>
+									<header>
+										<span class="date">Research · in progress</span>
+										<h2><a href="https://github.com/arnava2004/GuardFork" target="_blank" rel="noopener noreferrer">GuardFork</a></h2>
+									</header>
+									<a href="https://github.com/arnava2004/GuardFork" target="_blank" rel="noopener noreferrer" class="image fit"><img src="images/guardfork.svg" alt="GuardFork pipeline diagram" /></a>
+									<p>When a 40-turn agent run fails, which turn broke it? Agent harnesses already run cheap, deterministic checks on every turn: invalid tool calls, loops, failed API preconditions, destructive calls, unverified completions. GuardFork tests whether those free guards can find the derailment turn in AppWorld rollouts, scored against a Monte Carlo continuation oracle. It then tests whether forking there gives better DPO training data than forking anywhere else.
+										The study is pre-registered, with frozen guards, a scenario-level dev/eval split and kill criteria set before any GPU run. Forks replay exactly (20/20 on the pilot). The pipeline is built and tested; results aren't in yet.</p>
+									<ul class="actions special">
+										<li><a href="https://github.com/arnava2004/GuardFork" target="_blank" rel="noopener noreferrer" class="button">Repository Link</a></li>
+									</ul>
+								</article>
+								<article>
+									<header>
+										<span class="date">Hackathon · team project</span>
+										<h2><a href="https://github.com/arnava2004/fasthack" target="_blank" rel="noopener noreferrer">Hindsight</a></h2>
+									</header>
+									<a href="https://github.com/arnava2004/fasthack" target="_blank" rel="noopener noreferrer" class="image fit"><img src="images/hindsight.svg" alt="Hindsight cache diagram" /></a>
+									<p>A build cache for coding agents, written in Go. When five agents work on one bug in five git worktrees, each one installs the same dependencies and runs the same failing tests. Hindsight puts a PreToolUse hook in front of every shell command. It keys the command on git's tree hash of the live worktree plus a fingerprint of installed dependencies, and replays recorded output when another agent has already run the same command against the same state. A single-flight daemon makes simultaneous agents share the first run.
+										In a 5-agent Claude Code fan-out, the hit rate went from 0% to 53% and 77% of execution-seconds were cut. <code>hindsight verify</code> re-runs commands from the cache and drops any entry that no longer matches.</p>
+									<ul class="actions special">
+										<li><a href="https://github.com/arnava2004/fasthack" target="_blank" rel="noopener noreferrer" class="button">Repository Link</a></li>
+									</ul>
+								</article>
+								<article>
+									<header>
+										<span class="date">Personal project</span>
+										<h2><a href="#">Home Brain</a></h2>
+									</header>
+									<a href="#" class="image fit"><img src="images/homebrain.svg" alt="Home Brain architecture diagram" /></a>
+									<p>A private personal LLM that runs entirely on my M4 Pro MacBook. My own exports are ingested into a LanceDB retrieval index and a fine-tuning set, served through FastAPI on top of MLX (Qwen2.5-3B, 4-bit), and scored against a frozen 50-question eval set tracked in a Streamlit dashboard. LoRA fine-tuning adds personalization.
+										It also hosts two research tracks: whether KV-cache eviction (H2O) drops the personal-context tokens that matter, and a small diffusion language model. I log each experiment as hypothesis, run, result and surprise.</p>
+								</article>
 								<article>
 									<header>
 										<h2><a href="#">Password Manager<br />
@@ -119,17 +153,6 @@
 									</ul>
 								</article>
 							</section>
-
-						<!-- Footer -->
-							<footer>
-								<div class="pagination">
-									<!--<a href="#" class="previous">Prev</a>-->
-									<a href="#" class="page active">1</a>
-									<a href="#" class="page">2</a>
-									<a href="#" class="page">3</a>
-									<span class="extra">&hellip;</span>
-								</div>
-							</footer>
 
 					</div>
 
